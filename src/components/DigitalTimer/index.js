@@ -89,7 +89,7 @@ class DigitalTimer extends Component {
         <div className="container">
           <div className="timerContainer">
             <div className="timer">
-              <p>{displayTime}</p>
+              <h1>{displayTime}</h1>
               <p>{isPaused ? 'Paused' : 'Running'}</p>
             </div>
           </div>
@@ -101,15 +101,20 @@ class DigitalTimer extends Component {
                 type="button"
                 onClick={this.startOrPauseTimer}
               >
-                <img
-                  src={
-                    isPaused
-                      ? 'https://assets.ccbp.in/frontend/react-js/play-icon-img.png'
-                      : 'https://assets.ccbp.in/frontend/react-js/pause-icon-img.png'
-                  }
-                  alt="timer icon"
-                  className="icon"
-                />
+                {isPaused ? (
+                  <img
+                    src="https://assets.ccbp.in/frontend/react-js/play-icon-img.png"
+                    alt="play icon"
+                    className="icon"
+                  />
+                ) : (
+                  <img
+                    src="https://assets.ccbp.in/frontend/react-js/pause-icon-img.png"
+                    alt="pause icon"
+                    className="icon"
+                  />
+                )}
+
                 {isPaused ? 'Start' : 'Pause'}
               </button>
 
